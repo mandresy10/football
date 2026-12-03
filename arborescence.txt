@@ -1,0 +1,122 @@
+football-manager/
+├── public/
+│   ├── favicon.png
+│   └── assets/
+│       └── default-player.png          # image par défaut d'un joueur
+│
+├── src/
+│   ├── main.ts                         # point d'entrée de l'application
+│   ├── App.vue
+│   │
+│   ├── firebase/
+│   │   ├── config.ts                   # configuration et initialisation Firebase
+│   │   ├── auth.service.ts             # inscription, connexion, déconnexion
+│   │   ├── players.service.ts          # accès aux joueurs
+│   │   ├── market.service.ts           # accès au marché
+│   │   ├── transactions.service.ts     # accès à l'historique
+│   │   ├── lineups.service.ts          # accès aux compositions
+│   │   ├── club.service.ts             # accès au club et au budget
+│   │   └── storage.service.ts          # envoi des photos
+│   │
+│   ├── types/
+│   │   ├── player.ts                   # joueur, capacités, statut
+│   │   ├── position.ts                 # postes et lignes
+│   │   ├── lineup.ts                   # composition, formation, emplacement
+│   │   ├── transaction.ts
+│   │   ├── club.ts
+│   │   └── index.ts
+│   │
+│   ├── logic/                          # règles métier, sans écran
+│   │   ├── rating.ts                   # note globale selon le poste
+│   │   ├── position-penalty..ts         # pénalité hors poste
+│   │   ├── lineup-validation.ts        # 11 titulaires, 1 gardien, doublons
+│   │   ├── team-average.ts             # moyennes défense, milieu, attaque
+│   │   ├── transfer-rules.ts           # achat et vente, budget, effectif
+│   │   ├── player-filters.ts           # recherche, filtres, tri
+│   │   └── suggested-price.ts          # prix conseillé (optionnel)
+│   │
+│   ├── constants/
+│   │   ├── formations.ts               # 4-4-2, 4-3-3, 3-5-2…
+│   │   ├── positions.ts                # liste des postes
+│   │   └── rules.ts                    # budget initial, effectif min/max, banc max
+│   │
+│   ├── mock/
+│   │   └── fake-data.ts                # faux joueurs, marché, composition
+│   │
+│   ├── stores/                         # état global (Pinia)
+│   │   ├── auth.store.ts
+│   │   ├── club.store.ts
+│   │   ├── players.store.ts
+│   │   ├── market.store.ts
+│   │   └── lineup.store.ts
+│   │
+│   ├── composables/
+│   │   ├── useCamera.ts                # caméra et galerie
+│   │   ├── useConfirm.ts               # fenêtres de confirmation
+│   │   └── useToast.ts                 # messages d'erreur et de succès
+│   │
+│   ├── router/
+│   │   └── index.ts                    # routes et protection des pages
+│   │
+│   ├── components/
+│   │   ├── common/
+│   │   │   ├── AppHeader.vue
+│   │   │   ├── EmptyState.vue
+│   │   │   └── ConfirmDialog.vue
+│   │   ├── players/
+│   │   │   ├── PlayerCard.vue          # carte style FIFA
+│   │   │   ├── PlayerForm.vue          # formulaire création et modification
+│   │   │   ├── PlayerStats.vue         # capacités détaillées
+│   │   │   ├── PlayerFilters.vue
+│   │   │   └── PhotoPicker.vue
+│   │   ├── market/
+│   │   │   ├── MarketItem.vue
+│   │   │   └── TransactionItem.vue
+│   │   ├── lineup/
+│   │   │   ├── Pitch.vue               # terrain
+│   │   │   ├── PitchSlot.vue           # un emplacement
+│   │   │   ├── PlayerPicker.vue        # choix d'un joueur pour un emplacement
+│   │   │   ├── FormationSelector.vue
+│   │   │   └── Bench.vue
+│   │   └── stats/
+│   │       ├── LineAverage.vue         # moyenne d'une ligne
+│   │       └── DashboardCard.vue
+│   │
+│   ├── views/
+│   │   ├── auth/
+│   │   │   ├── LoginPage.vue
+│   │   │   ├── RegisterPage.vue
+│   │   │   └── ForgotPasswordPage.vue
+│   │   ├── TabsPage.vue                # navigation par onglets
+│   │   ├── players/
+│   │   │   ├── PlayersListPage.vue
+│   │   │   ├── PlayerDetailPage.vue
+│   │   │   └── PlayerEditPage.vue      # création et modification
+│   │   ├── market/
+│   │   │   ├── MarketPage.vue
+│   │   │   └── TransactionsPage.vue
+│   │   ├── lineup/
+│   │   │   ├── LineupPage.vue
+│   │   │   └── LineupsListPage.vue     # compositions sauvegardées
+│   │   ├── dashboard/
+│   │   │   └── DashboardPage.vue
+│   │   └── profile/
+│   │       └── ProfilePage.vue         # profil du club, suppression du compte
+│   │
+│   └── theme/
+│       ├── variables.css               # couleurs et thème
+│       └── global.css
+│
+├── firebase/
+│   ├── firestore.rules                 # règles de sécurité de la base
+│   └── storage.rules                   # règles de sécurité des photos
+│
+├── .env                                # clés Firebase (à ne pas partager sur Git)
+├── .gitignore
+├── capacitor.config.ts                 # configuration mobile
+├── ionic.config.json
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md

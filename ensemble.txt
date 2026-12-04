@@ -1,0 +1,20 @@
+                         ┌──────────────┐
+                         │ UTILISATEUR  │
+                         │ (club)       │
+                         └──────┬───────┘
+        ┌───────────────┬───────┼─────────--───────┬──────────────┐
+     POSSÈDE          CRÉE   EFFECTUE            VEND
+        │               │       │                 │
+        ▼               ▼       ▼                 ▼
+   ┌─────────┐    ┌────────────┐ ┌─────────────┐ ┌─────────┐
+   │ JOUEUR  │◄───┤ COMPOSITION│ │ TRANSACTION │ │ ANNONCE │
+   │         │    |  PLACER    │ │             │ │ (marché)│
+   └──┬───┬──┘    └─────┬──────┘ └──────┬──────┘ └────┬────┘
+      │   │          UTILISE            │             │
+      │   │             ▼               └──concerne───┴──► JOUEUR
+      │   │        ┌──────────┐
+      │   │        │FORMATION │
+      │   │        └──────────┘
+      │   └── A ──► CAPACITÉS (1 pour 1)
+      │
+      └── OCCUPE ──► POSTE (principal : 1, secondaires : 0 à 2)

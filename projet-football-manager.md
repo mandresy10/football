@@ -162,7 +162,7 @@ Tu peux :
 
 ### 5.6 Compte et données
 - **RG-33** : Chaque utilisateur ne voit et ne modifie **que ses propres données** (règles de sécurité côté base).
-- **RG-34** : Un nouvel utilisateur démarre avec un **budget initial fixe** (ex. 50 M) et éventuellement un **effectif de départ**.
+- **RG-34** : Un nouvel club démarre avec un **budget initial fixe** (ex. 50 M) et éventuellement un **effectif de départ**.
 - **RG-35** : L'email doit être unique et le mot de passe d'au moins 6 caractères.
 - **RG-36** : La suppression du compte supprime aussi **toutes ses données** (joueurs, compositions, transactions, photos).
 
